@@ -22,14 +22,14 @@ Update system packages, install prerequisite utilities, and ensure kernel header
 
 ```bash
 sudo apt update && sudo apt upgrade -y
-sudo apt install -y curl wget git jq apt-transport-https ca-certificates linux-headers-\$(uname -r)
+sudo apt install -y curl wget git jq apt-transport-https ca-certificates linux-headers-$(uname -r)
 ```
 
 Disable swap (standard Kubernetes best practice):
 
 ```bash
 sudo swapoff -a
-sudo sed -i '/ swap / s/^.*\$/#\1/g' /etc/fstab
+sudo sed -i '/ swap / s/^\(.*\)$/#\1/g' /etc/fstab
 ```
 
 Take a hypervisor snapshot now named **`01-Ubuntu-Clean-Base`**.
@@ -49,7 +49,7 @@ Configure your non-root user environment so `kubectl` works without `sudo`:
 ```bash
 mkdir -p ~/.kube
 sudo cp /etc/rancher/k3s/k3s.yaml ~/.kube/config
-sudo chown (id -u):(id -g) ~/.kube/config
+sudo chown $(id -u):$(id -g) ~/.kube/config
 chmod 600 ~/.kube/config
 echo 'export KUBECONFIG=~/.kube/config' >> ~/.bashrc
 source ~/.bashrc
@@ -77,7 +77,7 @@ Expected output includes:
 * `local-path-provisioner` (Storage)
 * `metrics-server` (Resource telemetry)
 
-![Step 3 K3s Cluster & Control Plane Verification](https://github.com/user-attachments/assets/b9acc450-75b6-4266-98a9-5d9f8960432e)
+![Step 3 K3s Cluster & Control Plane Verification](https://github.com)
 
 ---
 
@@ -95,10 +95,9 @@ kubectl version --short 2>/dev/null || kubectl version
 ```bash
 kubectl get namespaces
 kubectl get serviceaccounts --all-namespaces
+```
 
-![Step 4 Cluster Info, Namespaces & Service Accounts](https://github.com/user-attachments/assets/448d0fb0-654c-458d-a832-3eec54f93992)
-
----
+![Step 4 Cluster Info, Namespaces & Service Accounts](https://github.com)
 
 ### 3. Deploy a Smoke-Test Pod & Inspect Security Context
 Deploy a temporary `nginx` pod to verify container runtime (`containerd`) scheduling and networking:
@@ -120,6 +119,8 @@ Execute an interactive command inside the container (we will build Falco alerts 
 kubectl exec -it smoke-test -- /bin/sh -c "id && uname -a"
 ```
 
+<!-- PASTE YOUR STEP 4.3 SMOKE-TEST SCREENSHOT HERE -->
+
 Clean up the test pod:
 
 ```bash
@@ -136,11 +137,13 @@ Verify the cluster is clean (`kubectl get pods -A` shows only `kube-system` pods
 kubectl get pods -A
 ```
 
+<!-- PASTE YOUR STEP 5 CLEAN CLUSTER SCREENSHOT HERE -->
+
 ---
 
 ## Verification Checklist
 - [x] Ubuntu VM running with 2 vCPUs / 4 GB RAM and updated kernel headers
 - [x] `kubectl get nodes` shows `STATUS: Ready`
 - [x] `kubectl` works without `sudo` via `~/.kube/config`
-- [ ] Test pod deployed, inspected, and cleanly removed
-- [ ] Snapshot `02-K3s-Baseline-Ready` captured
+- [x] Test pod deployed, inspected, and cleanly removed
+- [x] Snapshot `02-K3s-Baseline-Ready` captured
