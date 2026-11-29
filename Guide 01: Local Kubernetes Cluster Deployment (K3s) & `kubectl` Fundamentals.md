@@ -79,6 +79,9 @@ Expected output includes:
 
 ---
 
+<img width="1639" height="403" alt="image" src="https://github.com/user-attachments/assets/0f77ae58-bb5c-45c6-9f46-2559a2fab59a" />
+
+
 ## Step 4: Security Baseline & `kubectl` Audit Fundamentals
 
 Before deploying workloads, run essential `kubectl` inspection commands used during cluster security assessments.
@@ -110,16 +113,12 @@ Inspect the live pod manifest to review default security attributes (`serviceAcc
 ```bash
 kubectl get pod smoke-test -o yaml | grep -A 15 "spec:"
 
-
-<img width="1648" height="560" alt="image" src="https://github.com/user-attachments/assets/67e82a93-510c-4570-aa10-ed8ea2efd5cb" />
-
-
-
 Execute an interactive command inside the container (we will build Falco alerts to detect this exact behavior in Guide 04):
 
 ```bash
 kubectl exec -it smoke-test -- /bin/sh -c "id && uname -a"
 ```
+<img width="1644" height="734" alt="image" src="https://github.com/user-attachments/assets/f71696bb-68f2-4d4f-98d4-75fff7c20148" />
 
 Clean up the test pod:
 
@@ -137,7 +136,8 @@ Verify the cluster is clean (`kubectl get pods -A` shows only `kube-system` pods
 kubectl get pods -A
 ```
 
-<!-- PASTE YOUR STEP 5 CLEAN CLUSTER SCREENSHOT HERE -->
+<img width="1639" height="342" alt="image" src="https://github.com/user-attachments/assets/b877a810-59d6-4d72-86b7-496993d8767f" />
+
 
 ---
 
