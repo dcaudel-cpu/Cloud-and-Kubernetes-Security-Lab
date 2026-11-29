@@ -54,6 +54,7 @@ chmod 600 ~/.kube/config
 echo 'export KUBECONFIG=~/.kube/config' >> ~/.bashrc
 source ~/.bashrc
 ```
+<img width="1635" height="552" alt="image" src="https://github.com/user-attachments/assets/fde019b3-365d-4981-a5ac-a03169d36a91" />
 
 ---
 
