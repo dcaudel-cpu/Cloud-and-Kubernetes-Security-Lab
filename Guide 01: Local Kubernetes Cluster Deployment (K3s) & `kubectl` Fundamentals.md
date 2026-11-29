@@ -96,7 +96,8 @@ kubectl version --short 2>/dev/null || kubectl version
 kubectl get namespaces
 kubectl get serviceaccounts --all-namespaces
 
-<img width="1276" height="1294" alt="image" src="https://github.com/user-attachments/assets/448d0fb0-654c-458d-a832-3eec54f93992" />
+![Step 4 Cluster Info, Namespaces & Service Accounts](https://github.com/user-attachments/assets/448d0fb0-654c-458d-a832-3eec54f93992)
+
 ---
 
 ### 3. Deploy a Smoke-Test Pod & Inspect Security Context
