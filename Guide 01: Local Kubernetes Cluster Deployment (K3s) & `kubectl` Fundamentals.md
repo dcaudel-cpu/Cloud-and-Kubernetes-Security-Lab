@@ -1,7 +1,7 @@
 # Guide 01: Local Kubernetes Cluster Deployment (K3s) & `kubectl` Fundamentals
 
 ## Objective
-Deploy a lightweight, single-node Kubernetes cluster using **K3s** on an Ubuntu VM tailored for a 16 GB RAM host workstation, verify network policy enforcement, and establish baseline `kubectl` inspection workflows for security auditing.
+Deploy a lightweight, single-node Kubernetes cluster using **K3s** on an Ubuntu VM tailored for a 16 GB RAM host workstation, verify control plane health, and establish baseline `kubectl` inspection workflows for security auditing.
 
 ---
 
@@ -18,14 +18,14 @@ Deploy a lightweight, single-node Kubernetes cluster using **K3s** on an Ubuntu 
 
 ## Step 1: Prepare the Ubuntu Host
 
-Update the system packages, install prerequisite utilities, and ensure kernel headers are present (required later for Falco runtime monitoring in Guide 04).
+Update system packages, install prerequisite utilities, and ensure kernel headers are present (required later for Falco runtime monitoring in Guide 04):
 
 ```bash
 sudo apt update && sudo apt upgrade -y
 sudo apt install -y curl wget git jq apt-transport-https ca-certificates linux-headers-\$(uname -r)
 ```
 
-Verify that swap is disabled or minimal (K3s handles swap gracefully, though standard Kubernetes best practice is to disable it):
+Disable swap (standard Kubernetes best practice):
 
 ```bash
 sudo swapoff -a
@@ -38,18 +38,19 @@ Take a hypervisor snapshot now named **`01-Ubuntu-Clean-Base`**.
 
 ## Step 2: Install K3s (Configured for Security Labs)
 
-Install K3s with `--write-kubeconfig-mode 644` so your standard non-root user can run `kubectl` without `sudo`. We also disable `traefik` (optional ingress controller) to conserve RAM and reduce attack surface.
+Install K3s using the official `get.k3s.io` script with `--write-kubeconfig-mode=644` and `--disable=traefik` to conserve RAM and reduce the cluster's attack surface:
 
 ```bash
 curl -sfL https://k3s.io | INSTALL_K3S_EXEC="--disable=traefik --write-kubeconfig-mode=644" sh -
 ```
 
-Configure your user environment so `kubectl` automatically finds the K3s configuration file:
+Configure your non-root user environment so `kubectl` works without `sudo`:
 
 ```bash
 mkdir -p ~/.kube
 sudo cp /etc/rancher/k3s/k3s.yaml ~/.kube/config
-sudo chown $(id -u):$(id -g) ~/.kube/config
+sudo chown (id -u):(id -g) ~/.kube/config
+chmod 600 ~/.kube/config
 echo 'export KUBECONFIG=~/.kube/config' >> ~/.bashrc
 source ~/.bashrc
 ```
@@ -62,32 +63,27 @@ Confirm the K3s systemd service is active and the single node reports `Ready`:
 
 ```bash
 sudo systemctl status k3s --no-pager
-sudo chown vboxuser:vboxuser /home/vboxuser/.kube/config
-chmod 600 /home/vboxuser/.kube/config
 kubectl get nodes -o wide
-
-<img width="1658" height="563" alt="image" src="https://github.com/user-attachments/assets/b9acc450-75b6-4266-98a9-5d9f8960432e"/>
-
 ```
 
 Inspect all default system pods running in the `kube-system` namespace:
 
 ```bash
-sudo kubectl get pods -n kube-system -o wide
----
+kubectl get pods -n kube-system -o wide
+```
 
 Expected output includes:
 * `coredns` (Cluster DNS)
 * `local-path-provisioner` (Storage)
 * `metrics-server` (Resource telemetry)
 
-<img width="1651" height="1284" alt="image" src="https://github.com/user-attachments/assets/1f3f42b2-8928-4b2c-afbe-b4c26a69941a" />
+![Step 3 K3s Cluster & Control Plane Verification](https://github.com/user-attachments/assets/b9acc450-75b6-4266-98a9-5d9f8960432e)
 
 ---
 
 ## Step 4: Security Baseline & `kubectl` Audit Fundamentals
 
-Before deploying workloads, practice essential `kubectl` inspection commands used during cluster security assessments.
+Before deploying workloads, run essential `kubectl` inspection commands used during cluster security assessments.
 
 ### 1. Check Cluster Info & Kubernetes Version
 ```bash
@@ -109,7 +105,7 @@ kubectl run smoke-test --image=nginx:alpine --restart=Never
 kubectl get pod smoke-test -o wide
 ```
 
-Inspect the live pod manifest to see default security attributes (such as `serviceAccountName`, `automountServiceAccountToken`, and `securityContext`):
+Inspect the live pod manifest to review default security attributes (`serviceAccountName`, `automountServiceAccountToken`, and `securityContext`):
 
 ```bash
 kubectl get pod smoke-test -o yaml | grep -A 15 "spec:"
@@ -131,13 +127,17 @@ kubectl delete pod smoke-test
 
 ## Step 5: Snapshot Checkpoint
 
-Verify the cluster is clean (`kubectl get pods -A` shows only `kube-system` pods) and take a hypervisor snapshot named **`02-K3s-Baseline-Ready`**.
+Verify the cluster is clean (`kubectl get pods -A` shows only `kube-system` pods) and capture a hypervisor snapshot named **`02-K3s-Baseline-Ready`**:
+
+```bash
+kubectl get pods -A
+```
 
 ---
 
 ## Verification Checklist
-- [ ] Ubuntu VM running with 2 vCPUs / 4 GB RAM and updated kernel headers
-- [ ] `kubectl get nodes` shows `STATUS: Ready`
-- [ ] `kubectl` works without `sudo` via `~/.kube/config`
+- [x] Ubuntu VM running with 2 vCPUs / 4 GB RAM and updated kernel headers
+- [x] `kubectl get nodes` shows `STATUS: Ready`
+- [x] `kubectl` works without `sudo` via `~/.kube/config`
 - [ ] Test pod deployed, inspected, and cleanly removed
 - [ ] Snapshot `02-K3s-Baseline-Ready` captured
