@@ -119,7 +119,7 @@ Execute an interactive command inside the container (we will build Falco alerts 
 kubectl exec -it smoke-test -- /bin/sh -c "id && uname -a"
 ```
 
-<!-- PASTE YOUR STEP 4.3 SMOKE-TEST SCREENSHOT HERE -->
+<!-<img width="1628" height="738" alt="image" src="https://github.com/user-attachments/assets/a48ad786-a6d2-41d8-9e50-1c2c1ed014c9" />
 
 Clean up the test pod:
 
