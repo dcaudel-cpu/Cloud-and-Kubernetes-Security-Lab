@@ -77,9 +77,6 @@ Expected output includes:
 * `local-path-provisioner` (Storage)
 * `metrics-server` (Resource telemetry)
 
-!<img width="1640" height="1276" alt="image" src="https://github.com/user-attachments/assets/7599b558-8afb-46af-9c30-16ff7272bd54" />
-
-
 ---
 
 ## Step 4: Security Baseline & `kubectl` Audit Fundamentals
@@ -98,7 +95,7 @@ kubectl get namespaces
 kubectl get serviceaccounts --all-namespaces
 ```
 
-![Step 4 Cluster Info, Namespaces & Service Accounts](https://github.com)
+<img width="1640" height="1276" alt="image" src="https://github.com/user-attachments/assets/7599b558-8afb-46af-9c30-16ff7272bd54" />
 
 ### 3. Deploy a Smoke-Test Pod & Inspect Security Context
 Deploy a temporary `nginx` pod to verify container runtime (`containerd`) scheduling and networking:
@@ -112,15 +109,17 @@ Inspect the live pod manifest to review default security attributes (`serviceAcc
 
 ```bash
 kubectl get pod smoke-test -o yaml | grep -A 15 "spec:"
-```
+
+
+<img width="1648" height="560" alt="image" src="https://github.com/user-attachments/assets/67e82a93-510c-4570-aa10-ed8ea2efd5cb" />
+
+
 
 Execute an interactive command inside the container (we will build Falco alerts to detect this exact behavior in Guide 04):
 
 ```bash
 kubectl exec -it smoke-test -- /bin/sh -c "id && uname -a"
 ```
-
-<!-<img width="1628" height="738" alt="image" src="https://github.com/user-attachments/assets/a48ad786-a6d2-41d8-9e50-1c2c1ed014c9" />
 
 Clean up the test pod:
 
