@@ -77,7 +77,8 @@ Expected output includes:
 * `local-path-provisioner` (Storage)
 * `metrics-server` (Resource telemetry)
 
-![Step 3 K3s Cluster & Control Plane Verification](https://github.com)
+!<img width="1640" height="1276" alt="image" src="https://github.com/user-attachments/assets/7599b558-8afb-46af-9c30-16ff7272bd54" />
+
 
 ---
 
