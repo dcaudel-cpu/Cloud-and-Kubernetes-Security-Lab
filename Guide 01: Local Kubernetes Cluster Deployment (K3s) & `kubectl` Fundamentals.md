@@ -66,7 +66,7 @@ sudo chown vboxuser:vboxuser /home/vboxuser/.kube/config
 chmod 600 /home/vboxuser/.kube/config
 kubectl get nodes -o wide
 
-<img width="1658" height="563" alt="image" src="https://github.com/user-attachments/assets/b9acc450-75b6-4266-98a9-5d9f8960432e" />
+<img width="1658" height="563" alt="image" src="https://github.com/user-attachments/assets/b9acc450-75b6-4266-98a9-5d9f8960432e"/>
 
 ```
 
