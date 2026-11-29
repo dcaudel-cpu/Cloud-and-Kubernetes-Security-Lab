@@ -49,7 +49,7 @@ Configure your user environment so `kubectl` automatically finds the K3s configu
 ```bash
 mkdir -p ~/.kube
 sudo cp /etc/rancher/k3s/k3s.yaml ~/.kube/config
-sudo chown (id -u):(id -g) ~/.kube/config
+sudo chown $(id -u):$(id -g) ~/.kube/config
 echo 'export KUBECONFIG=~/.kube/config' >> ~/.bashrc
 source ~/.bashrc
 ```
@@ -62,19 +62,21 @@ Confirm the K3s systemd service is active and the single node reports `Ready`:
 
 ```bash
 sudo systemctl status k3s --no-pager
-kubectl get nodes -o wide
+sudo kubectl get nodes -o wide
 ```
 
 Inspect all default system pods running in the `kube-system` namespace:
 
 ```bash
-kubectl get pods -n kube-system -o wide
-```
+sudo kubectl get pods -n kube-system -o wide
+---
 
 Expected output includes:
 * `coredns` (Cluster DNS)
 * `local-path-provisioner` (Storage)
 * `metrics-server` (Resource telemetry)
+
+<img width="1651" height="1284" alt="image" src="https://github.com/user-attachments/assets/1f3f42b2-8928-4b2c-afbe-b4c26a69941a" />
 
 ---
 
