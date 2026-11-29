@@ -67,7 +67,8 @@ kubectl auth can-i get secrets -n rbac-lab --as=system:serviceaccount:rbac-lab:p
 kubectl auth can-i get pods -n kube-system --as=system:serviceaccount:rbac-lab:pod-auditor
 ```
 
-<!-- SCREENSHOT 1: Paste screenshot showing kubectl auth can-i returning "yes" for get pods and "no" for delete pods, get secrets, and kube-system -->
+<img width="1612" height="390" alt="image" src="https://github.com/user-attachments/assets/10093fa6-e5ca-4be4-9607-8018c793d6a9" />
+
 
 ---
 
@@ -87,7 +88,8 @@ Attempt to deploy a standard root `nginx:alpine` pod (which lacks `runAsNonRoot`
 kubectl run blocked-pod -n rbac-lab --image=nginx:alpine --restart=Never
 ```
 
-<!-- SCREENSHOT 2: Paste screenshot showing the API server rejecting blocked-pod with "violates PodSecurity restricted:latest" -->
+<img width="1627" height="307" alt="image" src="https://github.com/user-attachments/assets/4b434747-c035-4dd3-a127-cbe0c2ae625a" />
+
 
 ---
 
