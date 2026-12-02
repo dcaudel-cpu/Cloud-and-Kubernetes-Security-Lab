@@ -150,7 +150,8 @@ kubectl exec -n netpol-lab client-allowed -- wget -qO- --timeout=3 http://<BACKE
 kubectl exec -n netpol-lab client-blocked -- wget -qO- --timeout=3 http://<BACKEND_IP>
 ```
 
-<!-- SCREENSHOT 3: Paste screenshot showing client-allowed succeeding and client-blocked timing out -->
+<img width="1368" height="1017" alt="image" src="https://github.com/user-attachments/assets/a0c5ad96-bc46-4c76-8f25-38566cbc169d" />
+
 
 ---
 
