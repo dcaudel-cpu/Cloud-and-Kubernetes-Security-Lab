@@ -1,18 +1,20 @@
-# Guide 04: Runtime Threat Detection with Falco
+# 🛡️ Guide 04: Runtime Threat Detection with Falco
 
-## Objective
+---
+
+## 🎯 Objective
 Deploy **Falco** using the lightweight **modern eBPF** driver to monitor Linux kernel syscalls in real time, simulate common container post-exploitation behaviors to trigger built-in alerts, and author a **custom Falco detection rule** to catch unauthorized outbound binary downloads (`curl`/`wget`) inside containers.
 
 ---
 
-## Lab Architecture & Prerequisites
+## 🏗️ Lab Architecture & Prerequisites
 * **Starting Snapshot:** `04-K3s-RBAC-NetPol-Ready`
 * **Host Environment:** Ubuntu Server 24.04 LTS (2 vCPUs, 4 GB RAM, single-node K3s cluster active, SSH enabled on port `2222`)
 * **Detection Engine:** Falco (Helm chart deployment with `modern_ebpf` driver & Falcosidekick UI disabled to conserve RAM)
 
 ---
 
-## Step 1: Install Helm & Deploy Falco (`modern_ebpf`)
+## 🚀 Step 1: Install Helm & Deploy Falco (`modern_ebpf`)
 
 Install **Helm** on your Ubuntu host, add the official Falcosecurity chart repository, and deploy Falco into a dedicated `falco` namespace using the kernel-native `modern_ebpf` driver (which requires no external kernel headers or module compilation):
 
@@ -41,7 +43,7 @@ kubectl get pods -n falco -w
 
 ---
 
-## Step 2: Simulate Container Attacks & Verify Built-In Alerts
+## 💥 Step 2: Simulate Container Attacks & Verify Built-In Alerts
 
 Create a `falco-lab` namespace and launch a target `alpine` container (`victim-pod`) to simulate real-world container intrusion techniques:
 
@@ -75,7 +77,7 @@ You should see structured alerts firing for:
 
 ---
 
-## Step 3: Author & Deploy a Custom Detection Rule
+## 🚨 Step 3: Author & Deploy a Custom Detection Rule
 
 Create a custom Falco rule (`custom-rules.yaml`) that detects whenever a container executes network download utilities (`curl` or `wget`)—a classic indicator of post-exploitation payload staging—and upgrade your Helm release to load it:
 
@@ -125,7 +127,7 @@ kubectl logs -n falco -l app.kubernetes.io/name=falco -c falco --tail=15
 
 ---
 
-## Step 4: Clean Up & Snapshot Checkpoint
+## 🧹 Step 4: Clean Up & Snapshot Checkpoint
 
 Remove the `falco-lab` workload namespace (keep the `falco` namespace installed so runtime monitoring remains active across future labs) and verify cluster health:
 
@@ -140,7 +142,7 @@ Shut down cleanly (`sudo shutdown -h now`) and capture a hypervisor snapshot nam
 
 ---
 
-## Verification Checklist
+## ✅ Verification Checklist
 - [ ] Helm installed and Falco deployed via `modern_ebpf` driver in `falco` namespace
 - [ ] Built-in Falco alerts verified against shell spawn, `/etc/shadow` read, and `/usr/bin` write
 - [ ] Custom Falco rule (`Unauthorized Download Tool Executed in Container`) deployed and verified
