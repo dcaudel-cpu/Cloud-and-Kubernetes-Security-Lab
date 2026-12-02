@@ -39,7 +39,8 @@ kubectl get pods -n falco -w
 
 *(Press `Ctrl+C` once the `falco-*` pod shows `2/2 Running`.)*
 
-<!-- SCREENSHOT 1: Paste screenshot showing the Falco DaemonSet pod Running in the falco namespace -->
+<img width="1349" height="987" alt="image" src="https://github.com/user-attachments/assets/0952830d-3657-4b7f-9dfd-51f5ad51bc75" />
+
 
 ---
 
