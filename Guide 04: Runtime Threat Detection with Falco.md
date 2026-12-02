@@ -74,7 +74,7 @@ You should see structured alerts firing for:
 * `Warning Sensitive file opened for reading by non-trusted program` (`/etc/shadow`)
 * `Error File below a known binary directory opened for writing` (`/usr/bin/backdoor`)
 
-<!-- SCREENSHOT 2: Paste screenshot showing built-in Falco alerts for shell spawn, /etc/shadow, and /usr/bin write -->
+<img width="1349" height="702" alt="image" src="https://github.com/user-attachments/assets/adb8f96d-1e2e-446b-b700-f8524c21aee5" />
 
 ---
 
@@ -124,7 +124,8 @@ Verify that your custom `Unauthorized Download Tool Executed in Container` rule 
 kubectl logs -n falco -l app.kubernetes.io/name=falco -c falco --tail=15
 ```
 
-<!-- SCREENSHOT 3: Paste screenshot showing the custom Unauthorized Download Tool Executed in Container alert -->
+<img width="1334" height="937" alt="image" src="https://github.com/user-attachments/assets/c2691ce0-b3ab-4a5a-a950-79208a6cdce5" />
+
 
 ---
 
@@ -137,14 +138,15 @@ kubectl delete namespace falco-lab
 kubectl get pods -A
 ```
 
-<!-- SCREENSHOT 4: Paste screenshot showing falco-lab deleted and falco + kube-system pods healthy -->
+<img width="1348" height="550" alt="image" src="https://github.com/user-attachments/assets/a170bf44-9aff-4176-83f9-e872e4250ef9" />
+
 
 Shut down cleanly (`sudo shutdown -h now`) and capture a hypervisor snapshot named **`05-K3s-Falco-Ready`**.
 
 ---
 
 ## ✅ Verification Checklist
-- [ ] Helm installed and Falco deployed via `modern_ebpf` driver in `falco` namespace
-- [ ] Built-in Falco alerts verified against shell spawn, `/etc/shadow` read, and `/usr/bin` write
-- [ ] Custom Falco rule (`Unauthorized Download Tool Executed in Container`) deployed and verified
-- [ ] `falco-lab` namespace cleaned up and snapshot `05-K3s-Falco-Ready` captured
+- [x] Helm installed and Falco deployed via `modern_ebpf` driver in `falco` namespace
+- [x] Built-in Falco alerts verified against shell spawn, `/etc/shadow` read, and `/usr/bin` write
+- [x] Custom Falco rule (`Unauthorized Download Tool Executed in Container`) deployed and verified
+- [x] `falco-lab` namespace cleaned up and snapshot `05-K3s-Falco-Ready` captured
