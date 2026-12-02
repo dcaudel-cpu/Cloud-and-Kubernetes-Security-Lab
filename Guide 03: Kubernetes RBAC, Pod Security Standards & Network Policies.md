@@ -164,14 +164,15 @@ kubectl delete namespace rbac-lab netpol-lab
 kubectl get pods -A
 ```
 
-<!-- SCREENSHOT 4: Paste screenshot showing only kube-system pods remain -->
+
+<img width="1336" height="361" alt="image" src="https://github.com/user-attachments/assets/ee24bc3d-d2ac-470f-8668-d938c6f15516" />
 
 Capture a hypervisor snapshot named **`04-K3s-RBAC-NetPol-Ready`**.
 
 ---
 
 ## Verification Checklist
-- [ ] Least-privilege `Role` and `RoleBinding` created and verified with `kubectl auth can-i`
-- [ ] Namespace `restricted` Pod Security Standard enforced and verified against an insecure pod
-- [ ] `NetworkPolicy` deployed and verified with allowed vs. blocked client pods
-- [ ] Lab namespaces cleaned up and snapshot `04-K3s-RBAC-NetPol-Ready` captured
+- [x] Least-privilege `Role` and `RoleBinding` created and verified with `kubectl auth can-i`
+- [x] Namespace `restricted` Pod Security Standard enforced and verified against an insecure pod
+- [x] `NetworkPolicy` deployed and verified with allowed vs. blocked client pods
+- [x] Lab namespaces cleaned up and snapshot `04-K3s-RBAC-NetPol-Ready` captured
