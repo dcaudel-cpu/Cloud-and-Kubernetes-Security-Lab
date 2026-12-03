@@ -37,9 +37,10 @@ Before deploying any cloud services, configure a mandatory billing alert to prev
 
 ## 🛡️ Step 3: Enforce IAM Least Privilege (Users, Groups & Custom Policy)
 
-Eliminate daily Root logins by creating a dedicated IAM group (`Security-Engineers`), an IAM user (`sec-engineer`), and a **scoped least-privilege IAM policy** (granting CloudTrail and IAM read-only audit permissions without full `*:*` wildcard access):
+Eliminate daily Root logins by configuring a custom sign-in alias, a dedicated IAM group (`Security-Engineers`), an IAM user (`sec-engineer`), and a **scoped least-privilege IAM policy** (granting CloudTrail and IAM read-only audit permissions without full `*:*` wildcard access):
 
-1. Navigate to **IAM → Policies → Create policy → JSON** and paste:
+1. **Create an IAM Account Alias:** On the **IAM Dashboard** (right-hand panel under *AWS Account*), click **Create** next to *Account alias* and set a custom alias (e.g., `caudel-sec-lab`) to generate a branded sign-in URL (`https://<alias>://`).
+2. **Create the Custom Least-Privilege Policy:** Navigate to **IAM → Policies → Create policy → JSON** and paste:
    ```json
    {
        "Version": "2012-10-17",
@@ -61,10 +62,11 @@ Eliminate daily Root logins by creating a dedicated IAM group (`Security-Enginee
        ]
    }
    ```
-2. Save the policy as **`SecurityAudit-LeastPrivilege`**.
-3. Create an IAM Group named **`Security-Engineers`**, attach **`SecurityAudit-LeastPrivilege`**, create user **`sec-engineer`** with console access + MFA enabled, and sign in via the **IAM sign-in alias URL**.
+3. Save the policy as **`SecurityAudit-LeastPrivilege`**.
+4. **Provision Group & MFA-Enforced User:** Create an IAM Group named **`Security-Engineers`**, attach **`SecurityAudit-LeastPrivilege`**, create user **`sec-engineer`** with console access + MFA enabled, and sign in via your custom **IAM sign-in alias URL**.
+   > **Separation of Duties Design Note:** `sec-engineer` is intentionally scoped to read-only SOC/audit telemetry. In Guide 06, a separate scoped lab operator role/policy will be provisioned for deploying AWS GuardDuty and running simulated threat scenarios so audit identities remain strictly separated from administrative actions.
 
-<!-- SCREENSHOT 3: Paste screenshot showing the IAM user, Security-Engineers group, and custom least-privilege policy -->
+<!-- SCREENSHOT 3: Paste screenshot showing the IAM user, Security-Engineers group, custom sign-in alias, and least-privilege policy -->
 
 ---
 
@@ -73,6 +75,7 @@ Eliminate daily Root logins by creating a dedicated IAM group (`Security-Enginee
 Enable **AWS CloudTrail** so every API call across your AWS account (logins, IAM changes, S3/EC2 actions) is recorded for threat detection in Guide 06:
 1. Open **CloudTrail → Trails → Create trail**.
 2. Name the trail **`aws-security-lab-trail`**, select **Create new S3 bucket** (keep **SSE-S3 encryption** and **Log file validation** enabled), and select **Management events** (**Read** and **Write** API activity).
+   > **Free Tier Cost Guardrail:** AWS includes **one free management trail** per account/region. Ensure **Data events** (S3 object-level / Lambda) and **Insights events** remain **unchecked** to avoid per-event billing charges.
 3. Open **CloudTrail → Event history** and verify live API events (`ConsoleLogin`, `CreateTrail`, `CreatePolicy`) are populating.
 
 <!-- SCREENSHOT 4: Paste screenshot showing CloudTrail Event history logging management API calls -->
@@ -82,6 +85,7 @@ Enable **AWS CloudTrail** so every API call across your AWS account (logins, IAM
 ## ✅ Verification Checklist
 - [ ] Root MFA enabled and zero root access keys verified
 - [ ] $5.00 AWS Budgets threshold alert and Free Tier billing notifications active
-- [ ] Custom least-privilege IAM policy, `Security-Engineers` group, and MFA-enabled IAM user configured
-- [ ] AWS CloudTrail multi-region management trail active with log file validation and Event History verified
+- [ ] Custom IAM Account Alias, least-privilege IAM policy, `Security-Engineers` group, and MFA-enabled IAM user configured
+- [ ] AWS CloudTrail multi-region management trail active with log file validation, Free Tier scope verified, and Event History logging
+
 
