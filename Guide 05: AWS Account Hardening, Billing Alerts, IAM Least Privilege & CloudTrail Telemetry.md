@@ -1,46 +1,47 @@
-# ☁️ Guide 05: AWS Account Hardening, Billing Alerts, IAM Least Privilege & CloudTrail Telemetry
+# ☁️ Guide 05: AWS Account Hardening, Billing Guardrails, IAM Least Privilege & CloudTrail Telemetry
 
 ---
 
 ## 🎯 Objective
-Harden a fresh **AWS Free Tier** account from day one by enforcing **Root MFA**, configuring a **$5 AWS Budgets zero-spend/threshold billing alert** as a hard cost guardrail, replacing root usage with a **least-privilege IAM Admin/Security group**, and enabling **AWS CloudTrail** management event logging for centralized audit telemetry.
+Harden a fresh **AWS Free Plan** workspace from day one by enforcing **account-level spend caps and a $5.00 AWS Budgets threshold alert**, replacing long-lived static IAM user credentials with an **ephemeral least-privilege IAM Role (`SecurityAudit-Role`)**, and enabling **AWS CloudTrail** multi-region management event logging with SHA-256 log file validation for centralized audit telemetry.
 
 ---
 
 ## 🏗️ Lab Architecture & Prerequisites
-* **Cloud Platform:** AWS Free Tier Account (Root + IAM Identity)
-* **Cost Guardrail:** AWS Budgets threshold alert capped at **$5.00 USD** ($0–$5 lab budget)
-* **Local CLI Workspace (Optional):** Ubuntu Server 24.04 LTS (`05-K3s-Falco-Ready` snapshot) with AWS CLI v2 configured for terminal verification
+* **Cloud Platform:** AWS Free Plan Workspace (`$120.00` Free Tier credit cap, `$0` billing safeguard)
+* **Cost Guardrail:** AWS Budgets monthly threshold alert capped at **`$5.00 USD`** (`Lab-5-Dollar-Guardrail`)
+* **Identity Architecture:** Role-based access control (`SecurityAudit-Role`, 1-hour max session duration) paired with custom least-privilege policy (`SecurityAudit-LeastPrivilege`) — eliminating long-lived static IAM user access keys
+* **Audit Telemetry:** Multi-region AWS CloudTrail (`aws-security-lab-trail`) writing encrypted (SSE-S3) and digest-validated logs to S3
 
 ---
 
-## 🔐 Step 1: Secure the Root Account & Enable MFA
+## 🔐 Step 1: Verify Free Plan Spend Cap & Account Security Baseline
 
-Log into the **AWS Management Console** as the Root user, open **IAM → Security recommendations**, and lock down root access:
-1. **Enable Root MFA:** Register a virtual authenticator app (Google Authenticator / Authy) on the Root account (`Add MFA` → `Authenticator app`).
-2. **Verify Zero Root Access Keys:** Confirm under **My Security Credentials → Access keys** that `0` active root access keys exist.
+Confirm the AWS workspace is locked to the **Free Plan** (preventing unintended charges beyond promotional credits) and verify identity protection settings:
+1. Open the top-right workspace menu and select **Billing** to verify **Current plan: `Free`** (*No charges while on the free plan*) and confirm active credit coverage.
+2. Open **Profile** from the workspace menu (or **IAM → Root access management**) to verify multi-factor authentication (MFA) and confirm zero static root access keys exist.
 
-<!-- SCREENSHOT 1: Paste screenshot showing IAM Dashboard with Root MFA enabled and zero root access keys -->
+<img width="947" height="202" alt="image" src="https://github.com/user-attachments/assets/bb45ff4c-c2bd-415f-829d-0e44eb8d2cfc" />
 
----
-
-## 💵 Step 2: Configure a $5 AWS Budgets Cost Guardrail
-
-Before deploying any cloud services, configure a mandatory billing alert to prevent accidental charges:
-1. Open **AWS Billing and Cost Management → Budgets → Create budget**.
-2. Select **Customize (advanced) → Cost budget**, set the monthly budgeted amount to **`$5.00`**, and configure email notifications at **50% ($2.50)**, **80% ($4.00)**, and **100% ($5.00)** of forecasted or actual spend.
-3. Under **Billing preferences**, enable **Receive AWS Free Tier alerts** and **Receive CloudWatch billing alerts**.
-
-<!-- SCREENSHOT 2: Paste screenshot showing the $5.00 AWS Budget guardrail active -->
 
 ---
 
-## 🛡️ Step 3: Enforce IAM Least Privilege (Users, Groups & Custom Policy)
+## 💵 Step 2: Configure a $5.00 AWS Budgets Cost Guardrail
 
-Eliminate daily Root logins by configuring a custom sign-in alias, a dedicated IAM group (`Security-Engineers`), an IAM user (`sec-engineer`), and a **scoped least-privilege IAM policy** (granting CloudTrail and IAM read-only audit permissions without full `*:*` wildcard access):
+Before deploying any cloud detection or red-team infrastructure, configure a mandatory billing threshold alert to monitor gross usage:
+1. Open **Billing and Cost Management → Budgets → Create budget**.
+2. Select **Customize (advanced) → Cost budget**, name the budget **`Lab-5-Dollar-Guardrail`**, set the recurring monthly budgeted amount to **`$5.00`**, and configure email notifications at **50% (`$2.50` Actual)**, **80% (`$4.00` Actual)**, and **100% (`$5.00` Forecasted)**.
+3. Verify the budget shows green **`OK`** status under **Budgets → Overview**.
 
-1. **Create an IAM Account Alias:** On the **IAM Dashboard** (right-hand panel under *AWS Account*), click **Create** next to *Account alias* and set a custom alias (e.g., `caudel-sec-lab`) to generate a branded sign-in URL (`https://<alias>://`).
-2. **Create the Custom Least-Privilege Policy:** Navigate to **IAM → Policies → Create policy → JSON** and paste:
+<img width="1289" height="595" alt="image" src="https://github.com/user-attachments/assets/70355b1f-6cf9-48e3-8081-6d912bc17a71" />
+
+---
+
+## 🛡️ Step 3: Enforce IAM Least Privilege via Ephemeral IAM Roles
+
+Rather than provisioning long-lived static IAM user credentials, enforce modern AWS least privilege using a **scoped customer-managed IAM policy** attached to an **ephemeral IAM Role** (`1 hour` maximum session duration):
+
+1. Navigate to **IAM → Policies → Create policy → JSON** and paste:
    ```json
    {
        "Version": "2012-10-17",
@@ -62,30 +63,31 @@ Eliminate daily Root logins by configuring a custom sign-in alias, a dedicated I
        ]
    }
    ```
-3. Save the policy as **`SecurityAudit-LeastPrivilege`**.
-4. **Provision Group & MFA-Enforced User:** Create an IAM Group named **`Security-Engineers`**, attach **`SecurityAudit-LeastPrivilege`**, create user **`sec-engineer`** with console access + MFA enabled, and sign in via your custom **IAM sign-in alias URL**.
-   > **Separation of Duties Design Note:** `sec-engineer` is intentionally scoped to read-only SOC/audit telemetry. In Guide 06, a separate scoped lab operator role/policy will be provisioned for deploying AWS GuardDuty and running simulated threat scenarios so audit identities remain strictly separated from administrative actions.
+2. Save the policy as **`SecurityAudit-LeastPrivilege`**.
+3. Navigate to **IAM → Roles → Create role**, select **AWS account** as the trusted entity, attach **`SecurityAudit-LeastPrivilege`**, and save the role as **`SecurityAudit-Role`** (`1 hour` max session duration).
+   > **Separation of Duties Design Note:** `SecurityAudit-Role` is intentionally restricted to read-only SOC/audit telemetry. In Guide 06, a separate scoped lab operator role/policy will be provisioned for deploying AWS GuardDuty and running simulated attack scenarios so audit identities remain isolated from administrative actions.
 
-<!-- SCREENSHOT 3: Paste screenshot showing the IAM user, Security-Engineers group, custom sign-in alias, and least-privilege policy -->
+<img width="1297" height="1067" alt="image" src="https://github.com/user-attachments/assets/1fbad597-f23d-45b4-a45e-f8e3ea8e4c67" />
 
 ---
 
 ## 📡 Step 4: Enable AWS CloudTrail Management Telemetry
 
-Enable **AWS CloudTrail** so every API call across your AWS account (logins, IAM changes, S3/EC2 actions) is recorded for threat detection in Guide 06:
+Enable **AWS CloudTrail** so management API calls across the account are recorded with tamper-evident log validation for threat detection in Guide 06:
 1. Open **CloudTrail → Trails → Create trail**.
-2. Name the trail **`aws-security-lab-trail`**, select **Create new S3 bucket** (keep **SSE-S3 encryption** and **Log file validation** enabled), and select **Management events** (**Read** and **Write** API activity).
-   > **Free Tier Cost Guardrail:** AWS includes **one free management trail** per account/region. Ensure **Data events** (S3 object-level / Lambda) and **Insights events** remain **unchecked** to avoid per-event billing charges.
-3. Open **CloudTrail → Event history** and verify live API events (`ConsoleLogin`, `CreateTrail`, `CreatePolicy`) are populating.
+2. Name the trail **`aws-security-lab-trail`**, select **Create new S3 bucket** (keep default **SSE-S3 encryption** and enable **Log file validation** for SHA-256 digest integrity; leave CloudWatch Logs and custom KMS unchecked).
+3. Under **Choose log events**, select **Management events** (**Read** and **Write** API activity) only.
+   > **Free Tier Cost Guardrail:** AWS includes **one free management trail** per account/region. Leave **Data events**, **Insights events**, and **Network activity events** unchecked to prevent per-event billing charges.
+4. Open **CloudTrail → Event history** and verify live management API events are populating.
 
-<!-- SCREENSHOT 4: Paste screenshot showing CloudTrail Event history logging management API calls -->
+<img width="1349" height="680" alt="image" src="https://github.com/user-attachments/assets/c1b45b00-7bea-4d59-a37c-ec61f90cf58a" />
 
 ---
 
 ## ✅ Verification Checklist
-- [ ] Root MFA enabled and zero root access keys verified
-- [ ] $5.00 AWS Budgets threshold alert and Free Tier billing notifications active
-- [ ] Custom IAM Account Alias, least-privilege IAM policy, `Security-Engineers` group, and MFA-enabled IAM user configured
-- [ ] AWS CloudTrail multi-region management trail active with log file validation, Free Tier scope verified, and Event History logging
+- [x] Free Plan spend cap (`$0` surprise-bill protection) and `$100.00` credit baseline verified
+- [x] `$5.00` AWS Budgets threshold alert (`Lab-5-Dollar-Guardrail`) active with `OK` status
+- [x] Custom least-privilege policy (`SecurityAudit-LeastPrivilege`) and ephemeral IAM Role (`SecurityAudit-Role`) configured
+- [x] AWS CloudTrail (`aws-security-lab-trail`) active with SSE-S3 encryption, SHA-256 log file validation, and Event History verified
 
 
