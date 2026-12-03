@@ -86,7 +86,8 @@ Use **AWS CloudShell** (an ephemeral, browser-based shell authenticated to your 
      --policy-arn arn:aws:iam::aws:policy/AdministratorAccess
    ```
 
-<!-- SCREENSHOT 3: Paste screenshot showing AWS CloudShell commands and/or the real-time SNS security alert email triggered by AttachRolePolicy -->
+<img width="1187" height="780" alt="image" src="https://github.com/user-attachments/assets/d5e51289-ee4f-4528-a179-f1de656a4dcd" />
+
 
 ---
 
