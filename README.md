@@ -28,7 +28,7 @@ A hands-on, end-to-end **Cloud & Kubernetes Security Engineering** portfolio bui
                                       ▼
 ┌────────────────────────────────────────────────────────────────────────────┐
 │             PHASE 2: AWS CLOUD HARDENING & DETECTION PIPELINE              │
-│     AWS Free Plan (\$120 Credit Cap | \$5.00 AWS Budgets Threshold Guard)    │
+│     AWS Free Plan (\$120 Credit Cap | \$5.00 AWS Budgets Threshold Guard)  │
 │                                                                            │
 │   [IAM Role: SecurityAudit-Role] (Scoped Read-Only Policy, 1-Hr Session)   │
 │   [AWS CloudTrail] (Multi-Region Management Logs + SHA-256 Validation)     │
