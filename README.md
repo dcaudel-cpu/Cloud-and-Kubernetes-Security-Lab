@@ -1,10 +1,10 @@
 # 🛡️ Cloud & Kubernetes Security Engineering Lab
 
-![Kubernetes](https://shields.io)
-![Falco](https://shields.io)
-![Trivy](https://shields.io)
-![AWS](https://shields.io)
-![MITRE ATT&CK](https://shields.io)
+![Kubernetes](https://img.shields.io)
+![Falco](https://img.shields.io)
+![Trivy](https://img.shields.io)
+![AWS](https://img.shields.io)
+![MITRE ATT&CK](https://img.shields.io)
 
 A hands-on, end-to-end **Cloud & Kubernetes Security Engineering** portfolio built across two phases:
 1. **Phase 1 — Local Kubernetes & Container Security (Guides 01–04):** Hardening a K3s cluster on Ubuntu Server 24.04 LTS, auditing images and workloads with **Trivy**, enforcing zero-trust **RBAC** and **NetworkPolicies**, and detecting container post-exploitation activity in real time using **Falco (`modern_ebpf`)**.
