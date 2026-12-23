@@ -50,22 +50,22 @@ A hands-on, end-to-end **Cloud & Kubernetes Security Engineering** portfolio bui
 | Guide | Focus Area | Key Technologies & Controls |
 | :--- | :--- | :--- |
 | **[Guide 01](/Guide%2001:%20Local%20Kubernetes%20Cluster%20Deployment%20(K3s)%20&%20%60kubectl%60%20Fundamentals.md)** | **K3s Cluster Baseline & Hypervisor Hygiene** | Ubuntu Server 24.04 LTS, K3s deployment, clean hypervisor snapshot management |
-| **[Guide 02](./Guide-02-Trivy-Scanning-Pod-Hardening.md)** | **Container Vulnerability Scanning & Pod Hardening** | Aqua Trivy (`ctr` containerd integration), CVE remediation, `securityContext` hardening (`runAsNonRoot`, `readOnlyRootFilesystem`, dropped capabilities) |
-| **[Guide 03](./Guide-03-K8s-RBAC-NetworkPolicies.md)** | **Kubernetes Zero-Trust Access & Microsegmentation** | Namespaced least-privilege `Role` / `RoleBinding`, default-deny ingress/egress `NetworkPolicy` enforcement |
-| **[Guide 04](./Guide-04-Falco-Runtime-Detection.md)** | **eBPF Runtime Threat Detection & Custom Rules** | Falco (`modern_ebpf`), detecting container shell spawns, `/etc/shadow` reads, `apk` container drift, and custom network recon rules |
+| **[Guide 02](Guide%2002:%20Container%20Image%20&%20Cluster%20Vulnerability%20Scanning%20with%20Trivy.md)** | **Container Vulnerability Scanning & Pod Hardening** | Aqua Trivy (`ctr` containerd integration), CVE remediation, `securityContext` hardening (`runAsNonRoot`, `readOnlyRootFilesystem`, dropped capabilities) |
+| **[Guide 03](Guide%2003:%20Kubernetes%20RBAC,%20Pod%20Security%20Standards%20&%20Network%20Policies.md)** | **Kubernetes Zero-Trust Access & Microsegmentation** | Namespaced least-privilege `Role` / `RoleBinding`, default-deny ingress/egress `NetworkPolicy` enforcement |
+| **[Guide 04](Guide%2004:%20Runtime%20Threat%20Detection%20with%20Falco.md)** | **eBPF Runtime Threat Detection & Custom Rules** | Falco (`modern_ebpf`), detecting container shell spawns, `/etc/shadow` reads, `apk` container drift, and custom network recon rules |
 
 ### Phase 2: AWS Cloud Security & Detection Engineering
 
 | Guide | Focus Area | Key Technologies & Controls |
 | :--- | :--- | :--- |
-| **[Guide 05](./Guide-05-AWS-Hardening-IAM-CloudTrail.md)** | **AWS Account Hardening, FinOps Guardrails & Telemetry** | Free Plan spend cap, `\$5.00` AWS Budgets threshold alert (`Lab-5-Dollar-Guardrail`), ephemeral `SecurityAudit-Role` + custom least-privilege JSON policy, CloudTrail with SSE-S3 & SHA-256 log validation |
-| **[Guide 06](./Guide-06-AWS-EventBridge-SNS-Detections.md)** | **Serverless Threat Detection & CloudTrail Forensics** | Custom EventBridge rule (`Detect-Security-Policy-Tampering`), Amazon SNS real-time alerting, AWS CloudShell attack simulation (`T1580`, `T1098.001`, `T1562.008`), CloudTrail JSON event investigation |
+| **[Guide 05](Guide%2005:%20AWS%20Account%20Hardening,%20Billing%20Alerts,%20IAM%20Least%20Privilege%20&%20CloudTrail%20Telemetry.md)** | **AWS Account Hardening, FinOps Guardrails & Telemetry** | Free Plan spend cap, `\$5.00` AWS Budgets threshold alert (`Lab-5-Dollar-Guardrail`), ephemeral `SecurityAudit-Role` + custom least-privilege JSON policy, CloudTrail with SSE-S3 & SHA-256 log validation |
+| **[Guide 06](Guide%2006:%20Custom%20AWS%20Threat%20Detection%20with%20EventBridge,%20SNS%20&%20CloudTrail%20Forensics.md)** | **Serverless Threat Detection & CloudTrail Forensics** | Custom EventBridge rule (`Detect-Security-Policy-Tampering`), Amazon SNS real-time alerting, AWS CloudShell attack simulation (`T1580`, `T1098.001`, `T1562.008`), CloudTrail JSON event investigation |
 
 ### Phase 3: Hybrid Cloud-Native Detection & Response (CNDR)
 
 | Guide | Focus Area | Key Technologies & Controls |
 | :--- | :--- | :--- |
-| **[Guide 07](./Guide%2007:%20Hybrid%20Cloud-Native%20Alert%20Pipeline%20(K3s%20Falco%20eBPF%20→%20AWS%20SNS).md)** | **Hybrid K3s-to-AWS Unified Alert Pipeline** | Ephemeral 1-hour AWS STS credentials (`aws sts assume-role`), scoped `Falco-SNS-Publisher` IAM Role (`sns:Publish`), real-time Falco eBPF → Amazon SNS log bridge |
+| **[Guide 07](Guide%2007:%20Hybrid%20Cloud-Native%20Alert%20Pipeline%20(K3s%20Falco%20eBPF%20→%20AWS%20SNS).md)** | **Hybrid K3s-to-AWS Unified Alert Pipeline** | Ephemeral 1-hour AWS STS credentials (`aws sts assume-role`), scoped `Falco-SNS-Publisher` IAM Role (`sns:Publish`), real-time Falco eBPF → Amazon SNS log bridge |
 
 ---
 
