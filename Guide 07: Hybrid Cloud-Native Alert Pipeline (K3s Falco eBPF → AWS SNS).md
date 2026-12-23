@@ -55,7 +55,8 @@ Create a strictly scoped IAM Role that permits **only** `sns:Publish` to your `A
 2. Save the policy as **`Falco-SNS-PublishOnly`**.
 3. Open **IAM → Roles → Create role**, select **AWS account** (this account) as the trusted entity, attach **`Falco-SNS-PublishOnly`**, and save the role as **`Falco-SNS-Publisher`** (`1 hour` max session duration).
 
-<!-- SCREENSHOT 1: Paste screenshot showing Falco-SNS-Publisher role with scoped Falco-SNS-PublishOnly policy -->
+<img width="1825" height="1123" alt="image" src="https://github.com/user-attachments/assets/3e27211f-07cb-455a-8472-08c2e1836fea" />
+
 
 ---
 
@@ -73,7 +74,8 @@ Rather than storing static credentials on the local Ubuntu VM, generate temporar
    ```
 3. Copy the returned `AccessKeyId`, `SecretAccessKey`, and `SessionToken` values for use in Step 3.
 
-<!-- SCREENSHOT 2: Paste screenshot showing aws sts assume-role generating ephemeral 1-hour credentials (with keys redacted) -->
+<img width="2215" height="624" alt="image" src="https://github.com/user-attachments/assets/77f488c4-f1c4-4596-ab18-de2c165b1967" />
+
 
 ---
 
@@ -137,7 +139,7 @@ Simulate a container intrusion inside your local K3s cluster and verify that the
    * Verify the terminal prints `[!] Alert detected — forwarding to AWS SNS...`.
    * Open your email inbox and confirm the **AWS Notification** email (`🚨 [K3s Falco Runtime Alert] Container Threat Detected`) arrives alongside your AWS CloudTrail alerts from Guide 06.
 
-<!-- SCREENSHOT 3: Paste screenshot showing K3s Falco runtime alert delivered via AWS SNS to your SOC inbox -->
+<img width="1386" height="289" alt="image" src="https://github.com/user-attachments/assets/d2b26097-c506-465c-98bc-2b9d518cbd4c" />
 
 ---
 
