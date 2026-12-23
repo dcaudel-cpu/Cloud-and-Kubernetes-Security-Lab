@@ -49,7 +49,7 @@ A hands-on, end-to-end **Cloud & Kubernetes Security Engineering** portfolio bui
 
 | Guide | Focus Area | Key Technologies & Controls |
 | :--- | :--- | :--- |
-| **[Guide 01](Guide 01: Local Kubernetes Cluster Deployment (K3s) & `kubectl` Fundamentals.md)** | **K3s Cluster Baseline & Hypervisor Hygiene** | Ubuntu Server 24.04 LTS, K3s deployment, clean hypervisor snapshot management |
+| **[Guide 01](./Guid-01-Local-Kubernetes-Cluster-Deployment-(K3s)-&-'kubctl'-Fundamentals.md)** | **K3s Cluster Baseline & Hypervisor Hygiene** | Ubuntu Server 24.04 LTS, K3s deployment, clean hypervisor snapshot management |
 | **[Guide 02](./Guide-02-Trivy-Scanning-Pod-Hardening.md)** | **Container Vulnerability Scanning & Pod Hardening** | Aqua Trivy (`ctr` containerd integration), CVE remediation, `securityContext` hardening (`runAsNonRoot`, `readOnlyRootFilesystem`, dropped capabilities) |
 | **[Guide 03](./Guide-03-K8s-RBAC-NetworkPolicies.md)** | **Kubernetes Zero-Trust Access & Microsegmentation** | Namespaced least-privilege `Role` / `RoleBinding`, default-deny ingress/egress `NetworkPolicy` enforcement |
 | **[Guide 04](./Guide-04-Falco-Runtime-Detection.md)** | **eBPF Runtime Threat Detection & Custom Rules** | Falco (`modern_ebpf`), detecting container shell spawns, `/etc/shadow` reads, `apk` container drift, and custom network recon rules |
