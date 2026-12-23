@@ -126,7 +126,8 @@ Unify **Phase 1 (Local K3s Runtime Security)** and **Phase 2 (AWS Cloud Detectio
    * Confirm the terminal prints `[!] Alert detected — forwarding to AWS SNS...`.
    * Verify the **AWS Notification** email (`🚨 [K3s Falco Runtime Alert] Container Threat Detected`) arrives in your inbox.
 
-<img width="1386" height="463" alt="Screenshot 2026-12-22 205450" src="https://github.com/user-attachments/assets/a6f33b77-23e8-4a85-949a-3681247eab15" />
+<img width="1386" height="309" alt="Screenshot 2026-12-22 205450" src="https://github.com/user-attachments/assets/1ecdf43b-d762-42d1-8825-8397c0321583" />
+
 
 
 ---
